@@ -1,0 +1,9 @@
+import requests
+
+r = requests.get('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html')
+#r = requests.get('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', headers = {'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 Edg/124.0.0.0'})
+
+print(r)
+#print(r.text)
+#print(r.content)
+#print(r.headers)

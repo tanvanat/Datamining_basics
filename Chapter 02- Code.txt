@@ -1,0 +1,263 @@
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+print(tree)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+title_element = tree.find('head/title')
+print(title_element)
+
+paragraph_element = tree.find('body/p')
+print(paragraph_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+title_element = tree.find('head/title')
+print(title_element.text)
+
+paragraph_element = tree.find('body/p')
+print(paragraph_element.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.findall("body/ul/li")
+print(list_items.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.findall("body/ul/li")
+for li in list_items:
+    print(li.text)
+
+###########################################
+สำคัญ!!
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.findall("body/ul/li")
+for li in list_items:
+    a = li.find("a")
+    if a is not None:
+        print(f"{li.text} {a.text}")
+    else:
+        print(li.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.findall("body/ul/li")
+for li in list_items:
+    a = li.find("a")
+    if a is not None:
+        print(f"{li.text.strip()} {a.text}")
+    else:
+        print(li.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+#LXML
+title_element = tree.find('head/title')
+print(title_element)
+
+#XPath
+title_element = tree.xpath('.//title')
+print(title_element)
+
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+#LXML
+paragraph_element = tree.find('body/p')
+print(paragraph_element.text)
+
+#XPath
+paragraph_element = tree.xpath('.//p/text()')
+print(paragraph_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+#LXML
+paragraph_element = tree.find('body/p')
+print(paragraph_element.text)
+
+#XPath
+paragraph_element = tree.xpath('.//p/text()')
+print(paragraph_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+#LXML
+paragraph_element = tree.find('body/p')
+print(paragraph_element.text)
+
+#XPath
+paragraph_element = tree.xpath('.//p/text()')[0]
+print(paragraph_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+print(list_items)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    print(li)
+
+###########################################
+สำคัญ!!
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    text = li.xpath('//text()')
+    print(text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    text = li.xpath('.//text()')
+    print(text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    text = map(str.strip, li.xpath('.//text()'))
+    print(text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    text = map(str.strip, li.xpath('.//text()'))
+    print(list(text))
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+list_items = tree.xpath('//li')
+for li in list_items:
+    text = ''.join(map(str.strip, li.xpath('.//text()')))
+    print(text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+title_element = tree.cssselect("title")
+print(title_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+html = tree.getroot()
+title_element = html.cssselect("title")
+print(title_element)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+html = tree.getroot()
+title_element = html.cssselect("title")
+print(title_element.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+html = tree.getroot()
+title_element = html.cssselect("title")[0]
+print(title_element.text)
+
+###########################################
+
+from lxml import etree
+
+tree = etree.parse(r"src\web_page.html")
+
+html = tree.getroot()
+title_element = html.cssselect("title")[0]
+print(title_element.text)
+
+list_items = html.cssselect("li")
+for li in list_items:
+    a = li.cssselect("a")
+    if len(a) == 0:
+        print(li.text)
+    else:
+        print(f"{li.text.strip()} {a[0].text}")
